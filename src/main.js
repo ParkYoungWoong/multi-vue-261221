@@ -1,8 +1,9 @@
 import { createApp } from 'vue'
 import './style.css'
 import App from './App.vue'
+import router from './routes'
 
-createApp(App).mount('#app')
+createApp(App).use(router).mount('#app')
 
 // const app = createApp(App)
 // app.use(플러그인1)
