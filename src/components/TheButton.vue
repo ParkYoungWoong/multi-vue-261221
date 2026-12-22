@@ -2,6 +2,12 @@
 import TheLoader from '@/components/TheLoader.vue'
 
 defineProps({
+  // 버튼의 종류, 종류에 따라 색상이 결정됨
+  variant: {
+    type: String,
+    default: 'primary',
+    validator: value => ['primary', 'success', 'danger', 'secondary'].includes(value)
+  },
   // 로딩 여부, 참이면 글자 대신 로딩 애니메이션을 표시하고 클릭을 막음
   loading: {
     type: Boolean,
@@ -20,9 +26,8 @@ defineEmits(['click'])
   <button
     type="button"
     class="button"
-    :class="{ loading }"
+    :class="[variant, { loading }]"
     :disabled="disabled || loading"
-    :aria-busy="loading"
     @click="$emit('click', $event)">
     <span class="text">
       <slot />
@@ -37,6 +42,26 @@ defineEmits(['click'])
 </template>
 
 <style scoped>
+.button.primary {
+  --button-color: #1976d2;
+  --button-hover-color: #1565c0;
+  --button-active-color: #0d47a1;
+}
+.button.success {
+  --button-color: #2e7d32;
+  --button-hover-color: #276c2b;
+  --button-active-color: #1b5e20;
+}
+.button.danger {
+  --button-color: #d32f2f;
+  --button-hover-color: #c62828;
+  --button-active-color: #a31515;
+}
+.button.secondary {
+  --button-color: #546e7a;
+  --button-hover-color: #455a64;
+  --button-active-color: #37474f;
+}
 .button {
   position: relative;
   min-width: 64px;
@@ -44,7 +69,7 @@ defineEmits(['click'])
   padding: 0 16px;
   border: none;
   border-radius: 4px;
-  background-color: #1976d2;
+  background-color: var(--button-color);
   color: #fff;
   font-family: inherit;
   font-size: 14px;
@@ -53,13 +78,13 @@ defineEmits(['click'])
   transition: background-color 0.2s;
 }
 .button:hover {
-  background-color: #1565c0;
+  background-color: var(--button-hover-color);
 }
 .button:active {
-  background-color: #0d47a1;
+  background-color: var(--button-active-color);
 }
 .button:focus-visible {
-  outline: 2px solid #1976d2;
+  outline: 2px solid var(--button-color);
   outline-offset: 2px;
 }
 .button:disabled {
@@ -68,7 +93,7 @@ defineEmits(['click'])
   cursor: not-allowed;
 }
 .button.loading {
-  background-color: #1976d2;
+  background-color: var(--button-color);
   color: #fff;
   cursor: progress;
 }

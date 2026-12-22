@@ -25,6 +25,7 @@ defineEmits(['update:modelValue'])
   <label>
     <span v-if="$props.label">{{ $props.label }}</span>
     <input
+      v-bind="$attrs"
       :value="$props.modelValue"
       @input="$emit('update:modelValue', $event.target.value)" />
     <!-- <input
