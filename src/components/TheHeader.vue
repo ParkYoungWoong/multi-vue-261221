@@ -5,7 +5,8 @@ import { RouterLink } from 'vue-router'
 const navigations = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
-  { to: '/movies', label: 'Movies' }
+  { to: '/movies', label: 'Movies' },
+  { to: '/signin', label: 'Sign In' }
 ]
 </script>
 

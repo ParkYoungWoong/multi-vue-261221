@@ -3,6 +3,7 @@ import HomePage from './pages/HomePage.vue'
 import AboutPage from './pages/AboutPage.vue'
 import MoviesPage from './pages/MoviesPage.vue'
 import MovieDetailsPage from './pages/MovieDetailsPage.vue'
+import SignInPage from './pages/SignInPage.vue'
 
 export default createRouter({
   history: createWebHistory(),
@@ -20,12 +21,18 @@ export default createRouter({
     },
     {
       path: '/movies',
-      component: MoviesPage
+      component: MoviesPage,
+      meta: { auth: true }
     },
     {
       // http://localhost:5173/movies/tt1234567
       path: '/movies/:movieId',
-      component: MovieDetailsPage
+      component: MovieDetailsPage,
+      meta: { auth: true }
+    },
+    {
+      path: '/signin',
+      component: SignInPage
     }
   ]
 })
