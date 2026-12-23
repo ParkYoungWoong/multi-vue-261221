@@ -6,6 +6,9 @@ import MovieDetailsPage from './pages/MovieDetailsPage.vue'
 // import SignInPage from './pages/SignInPage.vue'
 // import NotFoundPage from './pages/NotFoundPage.vue'
 
+// createWebHistory => https://heropy.dev/about => 서버 세팅 O
+// createWebHashHistory => https://heropy.dev/#/about => 서버 세팅 X
+
 export default createRouter({
   history: createWebHistory(),
   scrollBehavior() {
