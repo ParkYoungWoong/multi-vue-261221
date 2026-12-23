@@ -1,33 +1,24 @@
 <script setup>
-import { ref } from 'vue'
 import { RouterLink } from 'vue-router'
+import { useMovieStore } from '@/stores/movie'
 
-const movies = ref([])
-const searchText = ref('')
-
-async function fetchMovies() {
-  const res = await fetch(`https://omdbapi.com/?apikey=9d38c929&s=${searchText.value}`)
-  // const data = await res.json()
-  // const movies = data.Search // 영화 목록의 배열!
-  const { Search } = await res.json()
-  movies.value = Search
-}
+const movieStore = useMovieStore()
 </script>
 
 <template>
   <div>
     <input
-      v-model="searchText"
-      @keydown.enter="fetchMovies" />
+      v-model="movieStore.searchText"
+      @keydown.enter="movieStore.fetchMovies" />
     <!-- <input
       :value="searchText"
       @input="searchText = $event.target.value"
       @keydown.enter="fetchMovies" /> -->
-    <button @click="fetchMovies">검색</button>
+    <button @click="movieStore.fetchMovies">검색</button>
   </div>
   <ul>
     <template
-      v-for="movie in movies"
+      v-for="movie in movieStore.movies"
       :key="movie.imdbID">
       <li v-if="Number(movie.Year) >= 2010">
         <RouterLink :to="`/movies/${movie.imdbID}`">
