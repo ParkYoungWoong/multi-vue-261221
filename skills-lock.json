@@ -1,5 +1,12 @@
 {
   "skills": {
+    "github-workflow": {
+      "commit": "133c68b378602f64bfe45b44e42764d958119f7a",
+      "computedHash": "4cd030e0282bf7ce9e2118a281d5c0a9468bcb22dace73f59579290af8afd86a",
+      "skillPath": "skills/github-workflow/SKILL.md",
+      "source": "ParkYoungWoong/skills",
+      "sourceType": "github"
+    },
     "vue-best-practices": {
       "commit": "198f0cd8f7f9c0a3d9b566ccc16de6677519ee78",
       "computedHash": "2b4ee45c8b9d77d99896c510ca1c0ecb56914b7bdda84dcbd872f3941d3b9f54",
