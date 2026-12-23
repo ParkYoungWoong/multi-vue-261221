@@ -4,7 +4,8 @@ import { RouterLink } from 'vue-router'
 // 페이지 이동 메뉴 목록
 const navigations = [
   { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' }
+  { to: '/about', label: 'About' },
+  { to: '/movies', label: 'Movies' }
 ]
 </script>
 
