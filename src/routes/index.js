@@ -4,6 +4,7 @@ import AboutPage from './pages/AboutPage.vue'
 import MoviesPage from './pages/MoviesPage.vue'
 import MovieDetailsPage from './pages/MovieDetailsPage.vue'
 import SignInPage from './pages/SignInPage.vue'
+import NotFoundPage from './pages/NotFoundPage.vue'
 
 export default createRouter({
   history: createWebHistory(),
@@ -32,7 +33,13 @@ export default createRouter({
     },
     {
       path: '/signin',
-      component: SignInPage
+      component: SignInPage,
+      meta: { guestOnly: true }
+    },
+    {
+      // 일치하는 경로가 없는 모든 주소
+      path: '/:pathMatch(.*)*',
+      component: NotFoundPage
     }
   ]
 })
