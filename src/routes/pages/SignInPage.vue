@@ -2,18 +2,20 @@
 import { ref } from 'vue'
 import TextField from '@/components/TextField.vue'
 import TheButton from '@/components/TheButton.vue'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 
 const id = ref('')
 const pw = ref('')
 const router = useRouter()
+const route = useRoute()
 
 function signIn() {
   if (id.value && pw.value) {
     // ID + PW 서버 전송 => 검증 => 인증 여부 응답 => 로그인 완료!
     const accessToken = 'abcd1234'
     localStorage.setItem('token', accessToken)
-    router.push('/')
+    // /signin?redirectTo=/movies
+    router.push(route.query.redirectTo || '/')
   }
 }
 </script>

@@ -5,7 +5,15 @@ export default {
     return Boolean(localStorage.getItem('token'))
   },
   // 접근이 거부됐을 때 이동할 경로
-  redirect() {
-    return '/signin'
+  redirect(to) {
+    // /movies => /signin?redirectTo=/movies
+    // return '/signin'
+    // return `/signin?redirectTo=${to.fullPath}`
+    return {
+      path: '/signin',
+      query: {
+        redirectTo: to.fullPath
+      }
+    }
   }
 }
