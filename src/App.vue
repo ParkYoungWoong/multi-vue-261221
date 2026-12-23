@@ -1,3 +1,7 @@
+<script setup>
+import LayoutProvider from './routes/layouts/LayoutProvider.vue'
+</script>
+
 <template>
-  <RouterView />
+  <LayoutProvider />
 </template>
