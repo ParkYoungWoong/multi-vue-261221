@@ -1,10 +1,10 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomePage from './pages/HomePage.vue'
-import AboutPage from './pages/AboutPage.vue'
+// import AboutPage from './pages/AboutPage.vue'
 import MoviesPage from './pages/MoviesPage.vue'
 import MovieDetailsPage from './pages/MovieDetailsPage.vue'
-import SignInPage from './pages/SignInPage.vue'
-import NotFoundPage from './pages/NotFoundPage.vue'
+// import SignInPage from './pages/SignInPage.vue'
+// import NotFoundPage from './pages/NotFoundPage.vue'
 
 export default createRouter({
   history: createWebHistory(),
@@ -18,7 +18,7 @@ export default createRouter({
     },
     {
       path: '/about',
-      component: AboutPage
+      component: () => import('./pages/AboutPage.vue')
     },
     {
       path: '/movies',
@@ -33,13 +33,13 @@ export default createRouter({
     },
     {
       path: '/signin',
-      component: SignInPage,
+      component: () => import('./pages/SignInPage.vue'),
       meta: { guestOnly: true }
     },
     {
       // 일치하는 경로가 없는 모든 주소
       path: '/:pathMatch(.*)*',
-      component: NotFoundPage
+      component: () => import('./pages/NotFoundPage.vue')
     }
   ]
 })
